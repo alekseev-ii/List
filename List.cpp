@@ -1,0 +1,75 @@
+#include "List.h"
+
+template< class T >
+List< T > * fake(List< T > * head)
+{
+  List< T > * res = static_cast< List< T > * >(::operator new(sizeof(List< T >)));
+  res->next = head;
+  return res;
+}
+
+template< class T >
+List< T > rmfake(List< T > * fake) noexcept
+{
+  List< T > * head = fake->next;
+  ::operator delete(fake);
+  return head;
+}
+
+template< class T >
+List< T > * before(List< T > * element, const T & value)
+{
+  List< T > * res = new List< T >();
+  res->val = value;
+  List< T > * prev = element->prev;
+  prev->next = res;
+  res->prev = prev;
+  element->prev = res;
+  res->next = element;
+  return res;
+}
+
+template< class T >
+List< T > * after(List< T > * element, const T & value)
+{
+  List< T > * res = new List< T >();
+  res->val = value;
+  List< T > * next = element->prev;
+  next->prev = res;
+  res->next = next;
+  res->prev = element;
+  element->next = res;
+  return res;
+}
+
+template< class T >
+List< T > * remove(List< T > * element) noexcept
+{
+  List< T > * prev = element->prev;
+  List< T > * next = element->next;
+  prev->next = next;
+  next->prev = prev;
+  delete element;
+  return next;
+}
+
+template< class T >
+List< T > * clear(List< T > * start, List< T > * end) noexcept
+{
+  start->prev->next = end;
+  end->prev = start->prev;
+  while (start != end) {
+    start = remove(start);
+  }
+  return start;
+}
+
+template< class T, class F >
+F traverse(F f, List< T > * start, List< T > * end)
+{
+  while (start != end) {
+    f(start->val);
+    start = start->next;
+  }
+  return f;
+}
