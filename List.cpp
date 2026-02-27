@@ -5,6 +5,9 @@ List< T > * fake(List< T > * head)
 {
   List< T > * res = static_cast< List< T > * >(::operator new(sizeof(List< T >)));
   res->next = head;
+  res->prev = head;
+  head->next = res;
+  head->prev = res;
   return res;
 }
 
@@ -34,7 +37,7 @@ List< T > * after(List< T > * element, const T & value)
 {
   List< T > * res = new List< T >();
   res->val = value;
-  List< T > * next = element->prev;
+  List< T > * next = element->next;
   next->prev = res;
   res->next = next;
   res->prev = element;
