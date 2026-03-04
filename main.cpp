@@ -1,6 +1,6 @@
 #include <cstddef>
 #include <iostream>
-#include "List.h"
+#include "BiList.h"
 
 template< class T >
 BiList< T > * convert(T * array, size_t s);

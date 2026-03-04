@@ -1,5 +1,5 @@
-#ifndef LIST_H
-#define LIST_H
+#ifndef BILIST_H
+#define BILIST_H
 #include <iostream>
 
 template< class T >
