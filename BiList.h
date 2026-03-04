@@ -12,13 +12,9 @@ template< class T >
 BiList< T > * fake(BiList< T > * head)
 {
   BiList< T > * fake_node = static_cast< BiList< T > * >(::operator new(sizeof(BiList< T >)));
-  if (head->next) {
-    head->prev->next = fake_node;
-  } else {
-    head->next = fake_node;
-  }
   fake_node->next = head;
   fake_node->prev = head->prev;
+  head->prev->next = fake_node;
   head->prev = fake_node;
   return fake_node;
 }
