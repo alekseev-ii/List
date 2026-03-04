@@ -1,5 +1,6 @@
 #ifndef LIST_H
 #define LIST_H
+#include <iostream>
 
 template< class T >
 struct List {
@@ -82,6 +83,16 @@ F traverse(F f, List< T > * start, List< T > * end)
     start = start->next;
   }
   return f;
+}
+
+template< class T >
+std::ostream & print_list(std::ostream & out, List< T > * start, List< T > * end)
+{
+  while (start != end) {
+    out << start->val << "\n";
+    start = start->next;
+  }
+  return out;
 }
 
 #endif
