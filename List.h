@@ -75,6 +75,16 @@ List< T > * clear(List< T > * start, List< T > * end) noexcept
   return start;
 }
 
+template< class T >
+void clear_all(List< T > * fake) noexcept
+{
+  List< T > * start = fake->next;
+  while (start != fake) {
+    start = remove(start);
+  }
+  rmfake(fake);
+}
+
 template< class T, class F >
 F traverse(F f, List< T > * start, List< T > * end)
 {

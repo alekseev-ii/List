@@ -5,7 +5,7 @@
 template< class T >
 List< T > * convert(T * array, size_t s);
 
-void square(int &a)
+void square(int & a)
 {
   a *= a;
 }
@@ -14,7 +14,7 @@ int main()
 {
   int arr[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
   List< int > * head = convert(arr, 10);
-  traverse< int, void (*)(int&) >(square, head, head->prev);
+  traverse< int, void (*)(int &) >(square, head, head->prev);
   print_list< int >(std::cout, head, head->prev);
 }
 
@@ -22,12 +22,24 @@ template< class T >
 List< T > * convert(T * array, size_t s)
 {
   List< T > * head = new List< T >();
-  fake(head);
+  head->next = head;
+  head->prev = head;
+  List< T > * fake_node = nullptr;
+  try {
+    fake_node = fake(head);
+  } catch (...) {
+    delete head;
+    throw;
+  }
   head->val = array[0];
   List< T > * current = head;
-  for (size_t i = 1; i < s; ++i) {
-    after(current, array[i]);
-    current = current->next;
+  try {
+    for (size_t i = 1; i < s; ++i) {
+      current = after(current, array[i]);
+    }
+  } catch (...) {
+    clear_all(fake_node);
+    throw;
   }
   return head;
 }
