@@ -3,19 +3,19 @@
 #include "List.h"
 
 template< class T >
-List< T > * convert(T * array);
+List< T > * convert(T * array, size_t s);
 
 template< class T >
 auto print(T & obj)
 {
-  std::sout << obj;
+  std::cout << obj;
 }
 
 int main()
 {
   int arr[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-  List< int > * list = convert(arr);
-  traverse(print, list, list->)
+  List< int > * list = convert(arr, 10);
+  //traverse(print, list)
 }
 
 template< class T >
