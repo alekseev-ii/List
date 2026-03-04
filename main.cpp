@@ -17,24 +17,27 @@ int main()
   try {
     traverse< int, void (*)(int &) >(square, list->next, list);
   } catch (...) {
-    clear_all(list);
+    clear(list->next, list);
+    rmfake(list);
     return 1;
   }
   print_list< int >(std::cout, list->next, list);
-  clear_all(list);
+  clear(list->next, list);
+  rmfake(list);
 }
 
 template< class T >
 BiList< T > * convert(T * array, size_t s)
 {
-  BiList< T > * fake_node = create_bi_fake_list(array[0]);
-  BiList< T > * current = fake_node->next;
+  BiList< T > * fake_node = fake< T >();
+  BiList< T > * current = fake_node;
   try {
-    for (size_t i = 1; i < s; ++i) {
+    for (size_t i = 0; i < s; ++i) {
       current = after(current, array[i]);
     }
   } catch (...) {
-    clear_all(fake_node);
+    clear(fake_node->next, fake_node);
+    rmfake(fake_node);
     throw;
   }
   return fake_node;
