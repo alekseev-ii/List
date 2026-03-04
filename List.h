@@ -34,6 +34,23 @@ List< T > * rmfake(List< T > * fake) noexcept
 }
 
 template< class T >
+List< T > * create_bi_fake_list(const T & value)
+{
+  List< T > * head = new List< T >();
+  head->next = head;
+  head->prev = head;
+  List< T > * fake_node = nullptr;
+  try {
+    fake_node = fake(head);
+  } catch (...) {
+    delete head;
+    throw;
+  }
+  head->val = value;
+  return fake_node;
+}
+
+template< class T >
 List< T > * before(List< T > * element, const T & value)
 {
   List< T > * res = new List< T >();

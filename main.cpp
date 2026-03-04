@@ -27,18 +27,8 @@ int main()
 template< class T >
 List< T > * convert(T * array, size_t s)
 {
-  List< T > * head = new List< T >();
-  head->next = head;
-  head->prev = head;
-  List< T > * fake_node = nullptr;
-  try {
-    fake_node = fake(head);
-  } catch (...) {
-    delete head;
-    throw;
-  }
-  head->val = array[0];
-  List< T > * current = head;
+  List< T > * fake_node = create_bi_fake_list(array[0]);
+  List< T > * current = fake_node->next;
   try {
     for (size_t i = 1; i < s; ++i) {
       current = after(current, array[i]);
