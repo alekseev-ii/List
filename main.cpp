@@ -22,9 +22,8 @@ template< class T >
 List< T > * convert(T * array, size_t s)
 {
   List< T > * head = new List< T >();
-  head->val = array[0];
   fake(head);
-  //head->next = head;
+  head->val = array[0];
   List< T > * current = head;
   for (size_t i = 1; i < s; ++i) {
     after(current, array[i]);

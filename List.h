@@ -13,16 +13,18 @@ List< T > * fake(List< T > * head)
 {
   List< T > * res = static_cast< List< T > * >(::operator new(sizeof(List< T >)));
   res->next = head;
-  res->prev = head;
-  head->next = res;
+  res->prev = head->prev ? head->prev : head;
+  head->next = head->next ? head->next : res;
   head->prev = res;
   return res;
 }
 
 template< class T >
-List< T > rmfake(List< T > * fake) noexcept
+List< T > * rmfake(List< T > * fake) noexcept
 {
   List< T > * head = fake->next;
+  head->prev = fake->prev;
+  fake->prev->prev = head;
   ::operator delete(fake);
   return head;
 }
@@ -65,14 +67,13 @@ List< T > * remove(List< T > * element) noexcept
 }
 
 template< class T >
-List< T > * clear(List< T > * start, List< T > * end) noexcept
+void clear(List< T > * head) noexcept
 {
-  start->prev->next = end;
-  end->prev = start->prev;
-  while (start != end) {
-    start = remove(start);
+  rmfake(head->prev);
+  while (head->next != head) {
+    head = remove(head);
   }
-  return start;
+
 }
 
 template< class T, class F >
