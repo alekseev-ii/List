@@ -3,7 +3,7 @@
 #include "List.h"
 
 template< class T >
-List< T > * convert(T * array, size_t s);
+BiList< T > * convert(T * array, size_t s);
 
 void square(int & a)
 {
@@ -13,7 +13,7 @@ void square(int & a)
 int main()
 {
   int arr[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
-  List< int > * list = convert(arr, 10);
+  BiList< int > * list = convert(arr, 10);
   try {
     traverse< int, void (*)(int &) >(square, list->next, list);
   } catch (...) {
@@ -25,10 +25,10 @@ int main()
 }
 
 template< class T >
-List< T > * convert(T * array, size_t s)
+BiList< T > * convert(T * array, size_t s)
 {
-  List< T > * fake_node = create_bi_fake_list(array[0]);
-  List< T > * current = fake_node->next;
+  BiList< T > * fake_node = create_bi_fake_list(array[0]);
+  BiList< T > * current = fake_node->next;
   try {
     for (size_t i = 1; i < s; ++i) {
       current = after(current, array[i]);

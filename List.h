@@ -3,15 +3,15 @@
 #include <iostream>
 
 template< class T >
-struct List {
+struct BiList {
   T val;
-  List * next, * prev;
+  BiList * next, * prev;
 };
 
 template< class T >
-List< T > * fake(List< T > * head)
+BiList< T > * fake(BiList< T > * head)
 {
-  List< T > * fake_node = static_cast< List< T > * >(::operator new(sizeof(List< T >)));
+  BiList< T > * fake_node = static_cast< BiList< T > * >(::operator new(sizeof(BiList< T >)));
   if (head->next) {
     head->prev->next = fake_node;
   } else {
@@ -24,9 +24,9 @@ List< T > * fake(List< T > * head)
 }
 
 template< class T >
-List< T > * rmfake(List< T > * fake) noexcept
+BiList< T > * rmfake(BiList< T > * fake) noexcept
 {
-  List< T > * head = fake->next;
+  BiList< T > * head = fake->next;
   head->prev = fake->prev;
   fake->prev->next = head;
   ::operator delete(fake);
@@ -34,12 +34,12 @@ List< T > * rmfake(List< T > * fake) noexcept
 }
 
 template< class T >
-List< T > * create_bi_fake_list(const T & value)
+BiList< T > * create_bi_fake_list(const T & value)
 {
-  List< T > * head = new List< T >();
+  BiList< T > * head = new BiList< T >();
   head->next = head;
   head->prev = head;
-  List< T > * fake_node = nullptr;
+  BiList< T > * fake_node = nullptr;
   try {
     fake_node = fake(head);
   } catch (...) {
@@ -51,11 +51,11 @@ List< T > * create_bi_fake_list(const T & value)
 }
 
 template< class T >
-List< T > * before(List< T > * element, const T & value)
+BiList< T > * before(BiList< T > * element, const T & value)
 {
-  List< T > * res = new List< T >();
+  BiList< T > * res = new BiList< T >();
   res->val = value;
-  List< T > * prev = element->prev;
+  BiList< T > * prev = element->prev;
   prev->next = res;
   res->prev = prev;
   element->prev = res;
@@ -64,11 +64,11 @@ List< T > * before(List< T > * element, const T & value)
 }
 
 template< class T >
-List< T > * after(List< T > * element, const T & value)
+BiList< T > * after(BiList< T > * element, const T & value)
 {
-  List< T > * res = new List< T >();
+  BiList< T > * res = new BiList< T >();
   res->val = value;
-  List< T > * next = element->next;
+  BiList< T > * next = element->next;
   next->prev = res;
   res->next = next;
   res->prev = element;
@@ -77,10 +77,10 @@ List< T > * after(List< T > * element, const T & value)
 }
 
 template< class T >
-List< T > * remove(List< T > * element) noexcept
+BiList< T > * remove(BiList< T > * element) noexcept
 {
-  List< T > * prev = element->prev;
-  List< T > * next = element->next;
+  BiList< T > * prev = element->prev;
+  BiList< T > * next = element->next;
   prev->next = next;
   next->prev = prev;
   delete element;
@@ -88,7 +88,7 @@ List< T > * remove(List< T > * element) noexcept
 }
 
 template< class T >
-List< T > * clear(List< T > * start, List< T > * end) noexcept
+BiList< T > * clear(BiList< T > * start, BiList< T > * end) noexcept
 {
   while (start != end) {
     start = remove(start);
@@ -97,9 +97,9 @@ List< T > * clear(List< T > * start, List< T > * end) noexcept
 }
 
 template< class T >
-void clear_all(List< T > * fake) noexcept
+void clear_all(BiList< T > * fake) noexcept
 {
-  List< T > * start = fake->next;
+  BiList< T > * start = fake->next;
   while (start != fake) {
     start = remove(start);
   }
@@ -107,7 +107,7 @@ void clear_all(List< T > * fake) noexcept
 }
 
 template< class T, class F >
-F traverse(F f, List< T > * start, List< T > * end)
+F traverse(F f, BiList< T > * start, BiList< T > * end)
 {
   while (start != end) {
     f(start->val);
@@ -117,7 +117,7 @@ F traverse(F f, List< T > * start, List< T > * end)
 }
 
 template< class T >
-std::ostream & print_list(std::ostream & out, List< T > * start, List< T > * end) noexcept
+std::ostream & print_list(std::ostream & out, BiList< T > * start, BiList< T > * end) noexcept
 {
   while (start != end) {
     out << start->val << "\n";
