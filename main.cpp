@@ -1,7 +1,6 @@
 #include <cstddef>
 #include <iostream>
 #include "List.h"
-#include "../../../../Program Files/JetBrains/CLion 2025.2/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/array"
 
 template< class T >
 List< T > * convert(T * array, size_t s);
