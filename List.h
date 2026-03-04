@@ -11,12 +11,12 @@ struct List {
 template< class T >
 List< T > * fake(List< T > * head)
 {
-  List< T > * res = static_cast< List< T > * >(::operator new(sizeof(List< T >)));
-  res->next = head;
-  res->prev = head->prev ? head->prev : head;
-  head->next = head->next ? head->next : res;
-  head->prev = res;
-  return res;
+  List< T > * fake_node = static_cast< List< T > * >(::operator new(sizeof(List< T >)));
+  fake_node->next = head;
+  fake_node->prev = head->prev;
+  head->next = head->next ? head->next : fake_node;
+  head->prev = fake_node;
+  return fake_node;
 }
 
 template< class T >
@@ -24,7 +24,7 @@ List< T > * rmfake(List< T > * fake) noexcept
 {
   List< T > * head = fake->next;
   head->prev = fake->prev;
-  fake->prev->prev = head;
+  fake->prev->next = head;
   ::operator delete(fake);
   return head;
 }
@@ -67,13 +67,12 @@ List< T > * remove(List< T > * element) noexcept
 }
 
 template< class T >
-void clear(List< T > * head) noexcept
+List< T > * clear(List< T > * start, List< T > * end) noexcept
 {
-  rmfake(head->prev);
-  while (head->next != head) {
-    head = remove(head);
+  while (start != end) {
+    start = remove(start);
   }
-
+  return start;
 }
 
 template< class T, class F >
