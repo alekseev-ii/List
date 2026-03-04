@@ -1,6 +1,7 @@
 #include <cstddef>
 #include <iostream>
 #include "List.h"
+#include "../../../../Program Files/JetBrains/CLion 2025.2/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/array"
 
 template< class T >
 List< T > * convert(T * array, size_t s);
@@ -13,9 +14,15 @@ void square(int & a)
 int main()
 {
   int arr[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
-  List< int > * head = convert(arr, 10);
-  traverse< int, void (*)(int &) >(square, head, head->prev);
-  print_list< int >(std::cout, head, head->prev);
+  List< int > * list = convert(arr, 10);
+  try {
+    traverse< int, void (*)(int &) >(square, list->next, list);
+  } catch (...) {
+    clear_all(list);
+    return 1;
+  }
+  print_list< int >(std::cout, list->next, list);
+  clear_all(list);
 }
 
 template< class T >

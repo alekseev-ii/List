@@ -100,7 +100,7 @@ F traverse(F f, List< T > * start, List< T > * end)
 }
 
 template< class T >
-std::ostream & print_list(std::ostream & out, List< T > * start, List< T > * end)
+std::ostream & print_list(std::ostream & out, List< T > * start, List< T > * end) noexcept
 {
   while (start != end) {
     out << start->val << "\n";
