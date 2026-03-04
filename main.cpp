@@ -41,5 +41,5 @@ List< T > * convert(T * array, size_t s)
     clear_all(fake_node);
     throw;
   }
-  return head;
+  return fake_node;
 }

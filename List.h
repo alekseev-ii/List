@@ -12,9 +12,13 @@ template< class T >
 List< T > * fake(List< T > * head)
 {
   List< T > * fake_node = static_cast< List< T > * >(::operator new(sizeof(List< T >)));
+  if (head->next) {
+    head->prev->next = fake_node;
+  } else {
+    head->next = fake_node;
+  }
   fake_node->next = head;
   fake_node->prev = head->prev;
-  head->next = head->next ? head->next : fake_node;
   head->prev = fake_node;
   return fake_node;
 }
